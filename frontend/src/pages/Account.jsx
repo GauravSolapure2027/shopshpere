@@ -1,0 +1,4 @@
+import { useShop } from '../context/ShopContext'
+import { Link } from 'react-router-dom'
+import { UserRound } from 'lucide-react'
+export default function Account(){const {customer,setCustomer}=useShop();return <main className="page-shell"><div className="container account-wrap"><div className="empty-icon"><UserRound/></div><span className="eyebrow">YOUR ACCOUNT</span><h1>{customer?`Hello, ${customer.fullName.split(' ')[0]}.`:'Welcome to ShopSphere.'}</h1>{customer?<><p>{customer.email}</p><p>{customer.phone||'No phone number saved'}</p><Link to="/orders" className="btn btn-dark">View my orders</Link><button className="text-link" onClick={()=>{setCustomer(null);alert('Local customer session cleared.')}}>Sign out on this device</button></>:<><p>Your customer profile is created securely when you place your first order.</p><Link to="/shop" className="btn btn-dark">Explore the shop</Link></>}</div></main>}

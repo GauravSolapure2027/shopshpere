@@ -1,0 +1,74 @@
+SHOPSPHERE - PRODUCT IMAGE FILES
+================================
+
+Place all product image files inside this folder:
+frontend/public/images/
+
+IMPORTANT:
+1. Save each image using the exact filename listed below.
+2. Use JPG or JPEG format.
+3. Do not change the filenames.
+4. These are image files, not text files.
+5. Delete this instruction file once you have added all images (optional).
+
+REQUIRED PRODUCT IMAGES
+-----------------------
+
+1. Samsung Galaxy S25
+   samsung-s25.jpg
+
+2. Dell Inspiron 15
+   dell-inspiron-15.jpg
+
+3. Apple iPad Air
+   ipad-air.jpg
+
+4. Men Casual Shirt
+   men-shirt.jpg
+
+5. Women Summer Dress
+   summer-dress.jpg
+
+6. Nike Running Shoes
+   nike-shoes.jpg
+
+7. Philips Air Fryer
+   philips-air-fryer.jpg
+
+8. Prestige Pressure Cooker
+   prestige-cooker.jpg
+
+9. Wooden Coffee Table
+   coffee-table.jpg
+
+10. Cetaphil Face Wash
+    cetaphil-facewash.jpg
+
+11. Lakme Sunscreen
+    lakme-sunscreen.jpg
+
+12. Yonex Badminton Racket
+    yonex-racket.jpg
+
+13. Fitness Yoga Mat
+    yoga-mat.jpg
+
+14. Clean Code Book
+    clean-code.jpg
+
+15. Java Programming Notebook
+    java-notebook.jpg
+
+IMAGE URL EXAMPLE
+-----------------
+
+After adding samsung-s25.jpg, test it in your browser:
+
+http://localhost:5173/images/samsung-s25.jpg
+
+All product images should follow this URL format:
+
+http://localhost:5173/images/IMAGE_FILENAME.jpg
+
+NOTE:
+Product IDs 1 and 2 both use samsung-s25.jpg.

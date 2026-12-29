@@ -1,0 +1,11 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { PackageSearch, RefreshCw } from 'lucide-react'
+import { useShop } from '../context/ShopContext'
+import { api } from '../services/api'
+export default function Orders(){
+ const {customer}=useShop(),[orders,setOrders]=useState([]),[loading,setLoading]=useState(false),[error,setError]=useState('')
+ const load=()=>{if(!customer?.id)return;setLoading(true);api.getCustomerOrders(customer.id).then(setOrders).catch(e=>setError(e.message)).finally(()=>setLoading(false))}
+ useEffect(()=>{load()},[customer?.id])
+ return <main className="page-shell"><div className="container"><div className="page-intro compact"><span className="eyebrow">YOUR SHOPSPHERE</span><h1>Your orders, <em>in one place.</em></h1><p>Keep an eye on the things coming your way.</p></div>{!customer?<div className="empty-state"><div className="empty-icon"><PackageSearch/></div><h2>Let's find your orders.</h2><p>Place an order first, then come back here to see its progress.</p><Link to="/shop" className="btn btn-dark">Start shopping</Link></div>:<><div className="orders-toolbar"><span>{orders.length} orders found</span><button className="text-link" onClick={load}><RefreshCw size={15}/> Refresh</button></div>{error&&<div className="notice">{error}</div>}{loading?<div className="empty-state">Loading orders…</div>:orders.length?<div className="orders-list">{[...orders].reverse().map(o=><article className="order-card" key={o.id}><div className="order-top"><div><small>ORDER NUMBER</small><b>#{o.id}</b></div><span className={`status status-${(o.status||'').toLowerCase()}`}>{(o.status||'UNKNOWN').replaceAll('_',' ')}</span></div><div className="order-details"><div><small>PLACED ON</small><b>{o.createdAt?new Date(o.createdAt).toLocaleString('en-IN'):'—'}</b></div><div><small>PAYMENT</small><b>{o.paymentMethod}</b></div><div><small>QUANTITY</small><b>{o.quantity}</b></div><div><small>TOTAL</small><b>₹{Number(o.totalAmount).toLocaleString('en-IN')}</b></div></div></article>)}</div>:<div className="empty-state"><h2>No orders yet</h2><p>Your next favourite thing is waiting.</p><Link to="/shop" className="btn btn-dark">Explore the shop</Link></div>}</>}</div></main>
+}

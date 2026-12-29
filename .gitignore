@@ -1,0 +1,22 @@
+# Frontend dependencies
+node_modules/
+**/node_modules/
+frontend/node_modules/
+
+# Frontend build
+frontend/dist/
+
+# Java build
+**/target/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml/
+
+# Logs
+*.log

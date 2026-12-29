@@ -1,0 +1,40 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/shopsphere_users}
+    username: ${DB_USERNAME:shopsphere}
+    password: ${DB_PASSWORD:shopsphere_local_only}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+services:
+  user:
+    url: http://localhost:8085
+
+  product:
+    url: http://localhost:8086
+
+  payment:
+    url: http://localhost:8088
